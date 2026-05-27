@@ -1,0 +1,104 @@
+{
+  "version": "1",
+  "mode": "create",
+  "navigation": {
+    "group": { "routeId": "366624626835456" },
+    "item": { "title": "商务沟通台", "icon": "MessageOutlined" }
+  },
+  "page": {
+    "title": "商务沟通台",
+    "documentTitle": "EPC 商务沟通台",
+    "enableTabs": false
+  },
+  "defaults": {
+    "collections": {
+      "epcClarifications": {
+        "popups": {
+          "view": { "name": "查看澄清", "description": "查看一个总包澄清记录。" },
+          "addNew": { "name": "新增澄清", "description": "新增一个总包澄清记录。" },
+          "edit": { "name": "编辑澄清", "description": "编辑一个总包澄清记录。" }
+        }
+      },
+      "epcQuotes": {
+        "popups": {
+          "view": { "name": "查看报价", "description": "查看一个供应商报价记录。" },
+          "addNew": { "name": "新增报价", "description": "新增一个供应商报价记录。" },
+          "edit": { "name": "编辑报价", "description": "编辑一个供应商报价记录。" }
+        }
+      },
+      "epcDeliveryBatches": {
+        "popups": {
+          "view": { "name": "查看交付批次", "description": "查看一个国内交付批次记录。" },
+          "addNew": { "name": "新增交付批次", "description": "新增一个国内交付批次记录。" },
+          "edit": { "name": "编辑交付批次", "description": "编辑一个国内交付批次记录。" }
+        }
+      }
+    }
+  },
+  "tabs": [
+    {
+      "key": "main",
+      "title": "商务沟通台",
+      "blocks": [
+        {
+          "key": "clarificationsTable",
+          "type": "table",
+          "title": "总包澄清沟通",
+          "collection": "epcClarifications",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "subject", "operator": "$includes", "value": "" },
+              { "path": "type", "operator": "$eq", "value": "" },
+              { "path": "status", "operator": "$eq", "value": "" },
+              { "path": "question", "operator": "$includes", "value": "" }
+            ]
+          },
+          "fields": ["subject", "type", "status", "question", "response", "dueDate"],
+          "actions": ["filter", "addNew"],
+          "recordActions": ["view", "edit"]
+        },
+        {
+          "key": "quotesTable",
+          "type": "table",
+          "title": "供应商报价",
+          "collection": "epcQuotes",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "quoteNo", "operator": "$includes", "value": "" },
+              { "path": "status", "operator": "$eq", "value": "" },
+              { "path": "currency", "operator": "$includes", "value": "" }
+            ]
+          },
+          "fields": ["quoteNo", "amount", "currency", "deliveryDays", "validUntil", "recommended", "status", "terms"],
+          "actions": ["filter", "addNew"],
+          "recordActions": ["view", "edit"]
+        },
+        {
+          "key": "deliveryBatchesTable",
+          "type": "table",
+          "title": "国内交付批次",
+          "collection": "epcDeliveryBatches",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "batchNo", "operator": "$includes", "value": "" },
+              { "path": "status", "operator": "$eq", "value": "" },
+              { "path": "logisticsProvider", "operator": "$includes", "value": "" }
+            ]
+          },
+          "fields": ["batchNo", "status", "plannedDate", "actualDate", "logisticsProvider", "trackingNo"],
+          "actions": ["filter", "addNew"],
+          "recordActions": ["view", "edit"]
+        }
+      ],
+      "layout": {
+        "rows": [
+          [{ "key": "clarificationsTable", "span": 12 }, { "key": "quotesTable", "span": 12 }],
+          [{ "key": "deliveryBatchesTable", "span": 24 }]
+        ]
+      }
+    }
+  ]
+}

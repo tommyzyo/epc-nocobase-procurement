@@ -1,0 +1,27 @@
+{
+  "name": "epcTaskCompletion",
+  "title": "EPC任务完成度看板",
+  "template": "view",
+  "viewName": "epc_v_task_completion",
+  "filterTargetKey": "project_id",
+  "fields": [
+    { "name": "project_id", "title": "项目ID", "interface": "integer" },
+    { "name": "project_code", "title": "项目编号", "interface": "input" },
+    { "name": "project_name", "title": "项目名称", "interface": "input" },
+    { "name": "task_count", "title": "主任务数", "interface": "integer" },
+    { "name": "pending_task_count", "title": "待处理任务", "interface": "integer" },
+    { "name": "in_progress_task_count", "title": "进行中任务", "interface": "integer" },
+    { "name": "review_task_count", "title": "待审核任务", "interface": "integer" },
+    { "name": "completed_task_count", "title": "已完成任务", "interface": "integer" },
+    { "name": "overdue_task_count", "title": "逾期任务", "interface": "integer" },
+    { "name": "todo_count", "title": "待办数", "interface": "integer" },
+    { "name": "pending_todo_count", "title": "待处理待办", "interface": "integer" },
+    { "name": "in_progress_todo_count", "title": "进行中待办", "interface": "integer" },
+    { "name": "submitted_todo_count", "title": "已提交待办", "interface": "integer" },
+    { "name": "accepted_todo_count", "title": "已验收待办", "interface": "integer" },
+    { "name": "overdue_todo_count", "title": "逾期待办", "interface": "integer" },
+    { "name": "task_completion_rate", "title": "主任务完成率", "interface": "number" },
+    { "name": "todo_submission_rate", "title": "待办提交率", "interface": "number" },
+    { "name": "progress_stage", "title": "进度阶段", "interface": "input" }
+  ]
+}

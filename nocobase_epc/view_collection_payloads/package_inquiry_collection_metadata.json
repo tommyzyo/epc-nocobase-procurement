@@ -1,0 +1,73 @@
+{
+  "collections": {
+    "epcSupplyPackages": {
+      "name": "epcSupplyPackages",
+      "title": "EPC 供货包",
+      "fields": [
+        { "name": "project", "type": "belongsTo", "interface": "recordPicker", "target": "epcProjects", "uiSchema": { "title": "项目" } },
+        { "name": "packageCode", "type": "string", "interface": "input", "uiSchema": { "title": "供货包编号" } },
+        { "name": "packageName", "type": "string", "interface": "input", "uiSchema": { "title": "供货包名称" } },
+        { "name": "discipline", "type": "string", "interface": "input", "uiSchema": { "title": "专业" } },
+        { "name": "priority", "type": "string", "interface": "select", "uiSchema": { "title": "优先级" } },
+        { "name": "status", "type": "string", "interface": "select", "uiSchema": { "title": "状态" } },
+        { "name": "owner", "type": "belongsTo", "interface": "recordPicker", "target": "users", "uiSchema": { "title": "负责人" } },
+        { "name": "quoteDueDate", "type": "dateOnly", "interface": "date", "uiSchema": { "title": "报价截止日" } },
+        { "name": "bomItemCount", "type": "integer", "interface": "integer", "uiSchema": { "title": "BOM 项数" } },
+        { "name": "estimatedAmount", "type": "decimal", "interface": "number", "uiSchema": { "title": "预估金额" } },
+        { "name": "scopeSummary", "type": "text", "interface": "textarea", "uiSchema": { "title": "供货范围摘要" } },
+        { "name": "createdBy", "type": "belongsTo", "interface": "createdBy", "target": "users", "uiSchema": { "title": "创建人" } },
+        { "name": "updatedBy", "type": "belongsTo", "interface": "updatedBy", "target": "users", "uiSchema": { "title": "更新人" } }
+      ]
+    },
+    "epcInquiries": {
+      "name": "epcInquiries",
+      "title": "询价记录",
+      "fields": [
+        { "name": "supplyPackage", "type": "belongsTo", "interface": "recordPicker", "target": "epcSupplyPackages", "uiSchema": { "title": "供货包" } },
+        { "name": "supplier", "type": "belongsTo", "interface": "recordPicker", "target": "epcSuppliers", "uiSchema": { "title": "供应商" } },
+        { "name": "inquiryNo", "type": "string", "interface": "input", "uiSchema": { "title": "询价编号" } },
+        { "name": "status", "type": "string", "interface": "select", "uiSchema": { "title": "状态" } },
+        { "name": "follower", "type": "belongsTo", "interface": "recordPicker", "target": "users", "uiSchema": { "title": "跟单" } },
+        { "name": "sentDate", "type": "dateOnly", "interface": "date", "uiSchema": { "title": "发送日期" } },
+        { "name": "quoteDueDate", "type": "dateOnly", "interface": "date", "uiSchema": { "title": "报价截止日" } },
+        { "name": "supplierFeedback", "type": "text", "interface": "textarea", "uiSchema": { "title": "供应商反馈" } },
+        { "name": "createdBy", "type": "belongsTo", "interface": "createdBy", "target": "users", "uiSchema": { "title": "创建人" } },
+        { "name": "updatedBy", "type": "belongsTo", "interface": "updatedBy", "target": "users", "uiSchema": { "title": "更新人" } }
+      ]
+    },
+    "epcQuotes": {
+      "name": "epcQuotes",
+      "title": "供应商报价",
+      "fields": [
+        { "name": "inquiry", "type": "belongsTo", "interface": "recordPicker", "target": "epcInquiries", "uiSchema": { "title": "询价" } },
+        { "name": "quoteNo", "type": "string", "interface": "input", "uiSchema": { "title": "报价编号" } },
+        { "name": "amount", "type": "decimal", "interface": "number", "uiSchema": { "title": "报价金额" } },
+        { "name": "currency", "type": "string", "interface": "input", "uiSchema": { "title": "币种" } },
+        { "name": "deliveryDays", "type": "integer", "interface": "integer", "uiSchema": { "title": "交期天数" } },
+        { "name": "validUntil", "type": "dateOnly", "interface": "date", "uiSchema": { "title": "有效期至" } },
+        { "name": "recommended", "type": "boolean", "interface": "checkbox", "uiSchema": { "title": "推荐采用" } },
+        { "name": "status", "type": "string", "interface": "select", "uiSchema": { "title": "状态" } },
+        { "name": "terms", "type": "text", "interface": "textarea", "uiSchema": { "title": "商务条款" } },
+        { "name": "notes", "type": "text", "interface": "textarea", "uiSchema": { "title": "评审备注" } },
+        { "name": "createdBy", "type": "belongsTo", "interface": "createdBy", "target": "users", "uiSchema": { "title": "创建人" } },
+        { "name": "updatedBy", "type": "belongsTo", "interface": "updatedBy", "target": "users", "uiSchema": { "title": "更新人" } }
+      ]
+    },
+    "epcSuppliers": {
+      "name": "epcSuppliers",
+      "title": "供应商库",
+      "fields": [
+        { "name": "name", "type": "string", "interface": "input", "uiSchema": { "title": "供应商名称" } },
+        { "name": "category", "type": "string", "interface": "input", "uiSchema": { "title": "主要品类" } },
+        { "name": "contactName", "type": "string", "interface": "input", "uiSchema": { "title": "联系人" } },
+        { "name": "phone", "type": "string", "interface": "input", "uiSchema": { "title": "电话" } },
+        { "name": "email", "type": "string", "interface": "email", "uiSchema": { "title": "邮箱" } },
+        { "name": "region", "type": "string", "interface": "input", "uiSchema": { "title": "区域" } },
+        { "name": "rating", "type": "integer", "interface": "integer", "uiSchema": { "title": "评价分" } },
+        { "name": "notes", "type": "text", "interface": "textarea", "uiSchema": { "title": "备注" } },
+        { "name": "createdBy", "type": "belongsTo", "interface": "createdBy", "target": "users", "uiSchema": { "title": "创建人" } },
+        { "name": "updatedBy", "type": "belongsTo", "interface": "updatedBy", "target": "users", "uiSchema": { "title": "更新人" } }
+      ]
+    }
+  }
+}

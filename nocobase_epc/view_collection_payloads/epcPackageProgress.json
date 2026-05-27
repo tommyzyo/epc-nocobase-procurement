@@ -1,0 +1,21 @@
+{
+  "name": "epcPackageProgress",
+  "title": "EPC供货包进度汇总",
+  "template": "view",
+  "viewName": "epc_v_package_progress",
+  "filterTargetKey": "package_id",
+  "fields": [
+    { "name": "package_id", "title": "供货包ID", "interface": "integer" },
+    { "name": "package_code", "title": "供货包编码", "interface": "input" },
+    { "name": "package_name", "title": "供货包名称", "interface": "input" },
+    { "name": "priority", "title": "优先级", "interface": "input" },
+    { "name": "package_status", "title": "供货包状态", "interface": "input" },
+    { "name": "bom_item_count", "title": "BOM项数", "interface": "integer" },
+    { "name": "inquiry_count", "title": "询价数", "interface": "integer" },
+    { "name": "pending_inquiry_count", "title": "待发送询价", "interface": "integer" },
+    { "name": "sent_inquiry_count", "title": "已发送询价", "interface": "integer" },
+    { "name": "quote_count", "title": "报价数", "interface": "integer" },
+    { "name": "todo_count", "title": "待办数", "interface": "integer" },
+    { "name": "progress_stage", "title": "进度阶段", "interface": "input" }
+  ]
+}

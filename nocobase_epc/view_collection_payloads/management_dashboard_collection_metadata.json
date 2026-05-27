@@ -1,0 +1,64 @@
+{
+  "collections": {
+    "epcProjectDashboard": {
+      "name": "epcProjectDashboard",
+      "title": "EPC项目驾驶舱汇总",
+      "template": "view",
+      "view": true,
+      "fields": [
+        { "name": "project_id", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "项目ID" } },
+        { "name": "project_code", "type": "string", "interface": "input", "uiSchema": { "title": "项目编号" } },
+        { "name": "project_name", "type": "string", "interface": "input", "uiSchema": { "title": "项目名称" } },
+        { "name": "package_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "供货包数" } },
+        { "name": "bom_item_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "BOM项数" } },
+        { "name": "inquiry_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "询价数" } },
+        { "name": "pending_inquiry_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待发送询价" } },
+        { "name": "sent_inquiry_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "已发送询价" } },
+        { "name": "quote_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "报价数" } },
+        { "name": "task_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "主任务数" } },
+        { "name": "pending_task_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待处理任务" } },
+        { "name": "todo_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待办数" } },
+        { "name": "pending_todo_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待处理待办" } }
+      ]
+    },
+    "epcPackageProgress": {
+      "name": "epcPackageProgress",
+      "title": "EPC供货包进度汇总",
+      "template": "view",
+      "view": true,
+      "fields": [
+        { "name": "package_id", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "供货包ID" } },
+        { "name": "package_code", "type": "string", "interface": "input", "uiSchema": { "title": "供货包编码" } },
+        { "name": "package_name", "type": "string", "interface": "input", "uiSchema": { "title": "供货包名称" } },
+        { "name": "priority", "type": "string", "interface": "input", "uiSchema": { "title": "优先级" } },
+        { "name": "package_status", "type": "string", "interface": "input", "uiSchema": { "title": "供货包状态" } },
+        { "name": "bom_item_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "BOM项数" } },
+        { "name": "inquiry_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "询价数" } },
+        { "name": "pending_inquiry_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待发送询价" } },
+        { "name": "sent_inquiry_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "已发送询价" } },
+        { "name": "quote_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "报价数" } },
+        { "name": "todo_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待办数" } },
+        { "name": "progress_stage", "type": "string", "interface": "input", "uiSchema": { "title": "进度阶段" } }
+      ]
+    },
+    "epcUserWorkload": {
+      "name": "epcUserWorkload",
+      "title": "EPC人员任务负载",
+      "template": "view",
+      "view": true,
+      "fields": [
+        { "name": "user_id", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "用户ID" } },
+        { "name": "username", "type": "string", "interface": "input", "uiSchema": { "title": "用户名" } },
+        { "name": "nickname", "type": "string", "interface": "input", "uiSchema": { "title": "姓名/角色" } },
+        { "name": "todo_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待办总数" } },
+        { "name": "pending_todo_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待处理待办" } },
+        { "name": "in_progress_todo_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "进行中待办" } },
+        { "name": "submitted_todo_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "已提交待办" } },
+        { "name": "task_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "主任务数" } },
+        { "name": "pending_task_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待处理任务" } },
+        { "name": "in_progress_task_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "进行中任务" } },
+        { "name": "review_task_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待审核任务" } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "version": "1",
+  "mode": "create",
+  "navigation": {
+    "group": { "routeId": "366624626835456" },
+    "item": { "title": "管理驾驶舱", "icon": "BarChartOutlined" }
+  },
+  "page": {
+    "title": "管理驾驶舱",
+    "documentTitle": "EPC 管理驾驶舱",
+    "enableTabs": false
+  },
+  "defaults": {
+    "collections": {
+      "epcProjectDashboard": {
+        "fieldGroups": [
+          { "key": "basic", "title": "项目基础", "fields": ["project_id", "project_code", "project_name"] },
+          { "key": "metrics", "title": "总体指标", "fields": ["package_count", "bom_item_count", "inquiry_count", "pending_inquiry_count", "sent_inquiry_count", "quote_count", "task_count", "pending_task_count", "todo_count", "pending_todo_count"] }
+        ],
+        "popups": {
+          "view": { "name": "查看项目汇总", "description": "查看一个 EPC 项目汇总记录。" },
+          "addNew": { "name": "新增项目汇总", "description": "视图集合不可新增，仅作为默认弹窗占位。" },
+          "edit": { "name": "编辑项目汇总", "description": "视图集合不可编辑，仅作为默认弹窗占位。" }
+        }
+      },
+      "epcPackageProgress": {
+        "fieldGroups": [
+          { "key": "basic", "title": "供货包信息", "fields": ["package_id", "package_code", "package_name", "priority", "package_status", "progress_stage"] },
+          { "key": "progress", "title": "进度指标", "fields": ["bom_item_count", "inquiry_count", "pending_inquiry_count", "sent_inquiry_count", "quote_count", "todo_count"] }
+        ],
+        "popups": {
+          "view": { "name": "查看供货包进度", "description": "查看一个供货包进度汇总记录。" },
+          "addNew": { "name": "新增供货包进度", "description": "视图集合不可新增，仅作为默认弹窗占位。" },
+          "edit": { "name": "编辑供货包进度", "description": "视图集合不可编辑，仅作为默认弹窗占位。" }
+        }
+      },
+      "epcUserWorkload": {
+        "fieldGroups": [
+          { "key": "basic", "title": "人员信息", "fields": ["user_id", "username", "nickname"] },
+          { "key": "workload", "title": "任务负载", "fields": ["todo_count", "pending_todo_count", "in_progress_todo_count", "submitted_todo_count", "task_count", "pending_task_count", "in_progress_task_count", "review_task_count"] }
+        ],
+        "popups": {
+          "view": { "name": "查看人员负载", "description": "查看一个人员任务负载记录。" },
+          "addNew": { "name": "新增人员负载", "description": "视图集合不可新增，仅作为默认弹窗占位。" },
+          "edit": { "name": "编辑人员负载", "description": "视图集合不可编辑，仅作为默认弹窗占位。" }
+        }
+      }
+    }
+  },
+  "tabs": [
+    {
+      "key": "main",
+      "title": "管理驾驶舱",
+      "blocks": [
+        {
+          "key": "projectDashboard",
+          "type": "table",
+          "title": "项目总体指标",
+          "collection": "epcProjectDashboard",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "project_code", "operator": "$includes", "value": "" },
+              { "path": "project_name", "operator": "$includes", "value": "" }
+            ]
+          },
+          "fields": ["project_code", "project_name", "package_count", "bom_item_count", "inquiry_count", "pending_inquiry_count", "quote_count", "task_count", "todo_count"],
+          "actions": ["filter"],
+          "recordActions": ["view"]
+        },
+        {
+          "key": "packageProgress",
+          "type": "table",
+          "title": "供货包进度",
+          "collection": "epcPackageProgress",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "package_code", "operator": "$includes", "value": "" },
+              { "path": "package_name", "operator": "$includes", "value": "" },
+              { "path": "priority", "operator": "$includes", "value": "" },
+              { "path": "package_status", "operator": "$includes", "value": "" },
+              { "path": "progress_stage", "operator": "$includes", "value": "" }
+            ]
+          },
+          "fields": ["package_code", "package_name", "priority", "package_status", "progress_stage", "bom_item_count", "inquiry_count", "pending_inquiry_count", "sent_inquiry_count", "quote_count", "todo_count"],
+          "actions": ["filter"],
+          "recordActions": ["view"]
+        },
+        {
+          "key": "userWorkload",
+          "type": "table",
+          "title": "人员任务负载",
+          "collection": "epcUserWorkload",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "username", "operator": "$includes", "value": "" },
+              { "path": "nickname", "operator": "$includes", "value": "" }
+            ]
+          },
+          "fields": ["username", "nickname", "todo_count", "pending_todo_count", "in_progress_todo_count", "submitted_todo_count", "task_count", "pending_task_count", "review_task_count"],
+          "actions": ["filter"],
+          "recordActions": ["view"]
+        }
+      ],
+      "layout": {
+        "rows": [
+          [{ "key": "projectDashboard", "span": 24 }],
+          [{ "key": "packageProgress", "span": 14 }, { "key": "userWorkload", "span": 10 }]
+        ]
+      }
+    }
+  ]
+}

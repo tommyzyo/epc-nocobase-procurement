@@ -1,0 +1,646 @@
+{
+  "dataSourceKey": "main",
+  "resources": [
+    {
+      "name": "epcProjects",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "code",
+            "name",
+            "contractor",
+            "owner",
+            "country",
+            "phase",
+            "status",
+            "technicalOwner",
+            "commercialOwner",
+            "expectedQuoteDate",
+            "description",
+            "supplyPackages",
+            "tasks",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        },
+        {
+          "name": "update",
+          "scopeKey": "all",
+          "fields": [
+            "code",
+            "name",
+            "contractor",
+            "owner",
+            "country",
+            "phase",
+            "status",
+            "technicalOwner",
+            "commercialOwner",
+            "expectedQuoteDate",
+            "description",
+            "supplyPackages",
+            "tasks",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcBomItems",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "project",
+            "sourceRowId",
+            "itemCode",
+            "itemName",
+            "specification",
+            "quantity",
+            "unit",
+            "discipline",
+            "systemName",
+            "drawingNo",
+            "supplyAvailability",
+            "status",
+            "rawData",
+            "notes",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcSupplyPackages",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "project",
+            "packageCode",
+            "packageName",
+            "discipline",
+            "priority",
+            "status",
+            "owner",
+            "quoteDueDate",
+            "bomItemCount",
+            "estimatedAmount",
+            "scopeSummary",
+            "tasks",
+            "inquiries",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        },
+        {
+          "name": "update",
+          "scopeKey": "all",
+          "fields": [
+            "project",
+            "packageCode",
+            "packageName",
+            "discipline",
+            "priority",
+            "status",
+            "owner",
+            "quoteDueDate",
+            "bomItemCount",
+            "estimatedAmount",
+            "scopeSummary",
+            "tasks",
+            "inquiries",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcPackageItems",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "supplyPackage",
+            "bomItem",
+            "quantity",
+            "notes",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcClarifications",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "project",
+            "supplyPackage",
+            "subject",
+            "question",
+            "response",
+            "type",
+            "status",
+            "owner",
+            "dueDate",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        },
+        {
+          "name": "create",
+          "scopeKey": "all",
+          "fields": [
+            "project",
+            "supplyPackage",
+            "subject",
+            "question",
+            "response",
+            "type",
+            "status",
+            "owner",
+            "dueDate",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        },
+        {
+          "name": "update",
+          "scopeKey": "all",
+          "fields": [
+            "project",
+            "supplyPackage",
+            "subject",
+            "question",
+            "response",
+            "type",
+            "status",
+            "owner",
+            "dueDate",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcTasks",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "project",
+            "supplyPackage",
+            "taskType",
+            "title",
+            "description",
+            "status",
+            "priority",
+            "assignee",
+            "dueDate",
+            "completedAt",
+            "todos",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        },
+        {
+          "name": "update",
+          "scopeKey": "all",
+          "fields": [
+            "project",
+            "supplyPackage",
+            "taskType",
+            "title",
+            "description",
+            "status",
+            "priority",
+            "assignee",
+            "dueDate",
+            "completedAt",
+            "todos",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcTodoItems",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "task",
+            "assignee",
+            "title",
+            "instruction",
+            "status",
+            "dueDate",
+            "completedAt",
+            "externalInputs",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById",
+            "externalSourceType",
+            "externalOrganization",
+            "externalContact",
+            "externalPhone",
+            "externalSummary",
+            "externalQuotedAmount",
+            "externalDeliveryNote",
+            "nextFollowUpAt"
+          ]
+        },
+        {
+          "name": "update",
+          "scopeKey": "all",
+          "fields": [
+            "task",
+            "assignee",
+            "title",
+            "instruction",
+            "status",
+            "dueDate",
+            "completedAt",
+            "externalInputs",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById",
+            "externalSourceType",
+            "externalOrganization",
+            "externalContact",
+            "externalPhone",
+            "externalSummary",
+            "externalQuotedAmount",
+            "externalDeliveryNote",
+            "nextFollowUpAt"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcSuppliers",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "name",
+            "category",
+            "contactName",
+            "phone",
+            "email",
+            "region",
+            "rating",
+            "notes",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcInquiries",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "supplyPackage",
+            "supplier",
+            "inquiryNo",
+            "status",
+            "follower",
+            "sentDate",
+            "quoteDueDate",
+            "supplierFeedback",
+            "quotes",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        },
+        {
+          "name": "update",
+          "scopeKey": "all",
+          "fields": [
+            "supplyPackage",
+            "supplier",
+            "inquiryNo",
+            "status",
+            "follower",
+            "sentDate",
+            "quoteDueDate",
+            "supplierFeedback",
+            "quotes",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcQuotes",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "inquiry",
+            "quoteNo",
+            "amount",
+            "currency",
+            "deliveryDays",
+            "validUntil",
+            "recommended",
+            "status",
+            "terms",
+            "notes",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        },
+        {
+          "name": "create",
+          "scopeKey": "all",
+          "fields": [
+            "inquiry",
+            "quoteNo",
+            "amount",
+            "currency",
+            "deliveryDays",
+            "validUntil",
+            "recommended",
+            "status",
+            "terms",
+            "notes",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        },
+        {
+          "name": "update",
+          "scopeKey": "all",
+          "fields": [
+            "inquiry",
+            "quoteNo",
+            "amount",
+            "currency",
+            "deliveryDays",
+            "validUntil",
+            "recommended",
+            "status",
+            "terms",
+            "notes",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcDeliveryBatches",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "project",
+            "supplyPackage",
+            "batchNo",
+            "status",
+            "plannedDate",
+            "actualDate",
+            "logisticsProvider",
+            "trackingNo",
+            "notes",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcDocuments",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "project",
+            "supplyPackage",
+            "title",
+            "docType",
+            "version",
+            "fileRefs",
+            "notes",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        },
+        {
+          "name": "create",
+          "scopeKey": "all",
+          "fields": [
+            "project",
+            "supplyPackage",
+            "title",
+            "docType",
+            "version",
+            "fileRefs",
+            "notes",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        },
+        {
+          "name": "update",
+          "scopeKey": "all",
+          "fields": [
+            "project",
+            "supplyPackage",
+            "title",
+            "docType",
+            "version",
+            "fileRefs",
+            "notes",
+            "createdBy",
+            "createdById",
+            "updatedBy",
+            "updatedById"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcProjectDashboard",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "project_id",
+            "project_code",
+            "project_name",
+            "package_count",
+            "bom_item_count",
+            "inquiry_count",
+            "pending_inquiry_count",
+            "sent_inquiry_count",
+            "quote_count",
+            "task_count",
+            "pending_task_count",
+            "todo_count",
+            "pending_todo_count"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcPackageProgress",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "package_id",
+            "package_code",
+            "package_name",
+            "priority",
+            "package_status",
+            "bom_item_count",
+            "inquiry_count",
+            "pending_inquiry_count",
+            "sent_inquiry_count",
+            "quote_count",
+            "todo_count",
+            "progress_stage"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcUserWorkload",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "user_id",
+            "username",
+            "nickname",
+            "todo_count",
+            "pending_todo_count",
+            "in_progress_todo_count",
+            "submitted_todo_count",
+            "task_count",
+            "pending_task_count",
+            "in_progress_task_count",
+            "review_task_count"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "epcTaskCompletion",
+      "usingActionsConfig": true,
+      "actions": [
+        {
+          "name": "view",
+          "scopeKey": "all",
+          "fields": [
+            "project_id",
+            "project_code",
+            "project_name",
+            "task_count",
+            "pending_task_count",
+            "in_progress_task_count",
+            "review_task_count",
+            "completed_task_count",
+            "overdue_task_count",
+            "todo_count",
+            "pending_todo_count",
+            "in_progress_todo_count",
+            "submitted_todo_count",
+            "accepted_todo_count",
+            "overdue_todo_count",
+            "task_completion_rate",
+            "todo_submission_rate",
+            "progress_stage"
+          ]
+        }
+      ]
+    }
+  ]
+}

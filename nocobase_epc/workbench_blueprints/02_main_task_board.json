@@ -1,0 +1,89 @@
+{
+  "version": "1",
+  "mode": "create",
+  "navigation": {
+    "group": { "routeId": "366624626835456" },
+    "item": { "title": "主任务台", "icon": "UnorderedListOutlined" }
+  },
+  "page": {
+    "title": "主任务台",
+    "documentTitle": "EPC 主任务台",
+    "enableTabs": false
+  },
+  "defaults": {
+    "collections": {
+      "epcTasks": {
+        "fieldGroups": [
+          { "key": "basic", "title": "任务基础", "fields": ["project", "supplyPackage", "title", "taskType", "description"] },
+          { "key": "progress", "title": "进度责任", "fields": ["status", "priority", "assignee", "dueDate", "completedAt"] },
+          { "key": "audit", "title": "系统记录", "fields": ["createdBy", "updatedBy"] }
+        ],
+        "popups": {
+          "view": { "name": "查看主任务", "description": "查看一个 EPC 主任务记录。" },
+          "addNew": { "name": "新增主任务", "description": "新增一个 EPC 主任务记录。" },
+          "edit": { "name": "编辑主任务", "description": "编辑一个 EPC 主任务记录。" }
+        }
+      },
+      "epcTaskCompletion": {
+        "fieldGroups": [
+          { "key": "project", "title": "项目", "fields": ["project_id", "project_code", "project_name", "progress_stage"] },
+          { "key": "tasks", "title": "主任务完成度", "fields": ["task_count", "pending_task_count", "in_progress_task_count", "review_task_count", "completed_task_count", "overdue_task_count", "task_completion_rate"] },
+          { "key": "todos", "title": "待办完成度", "fields": ["todo_count", "pending_todo_count", "in_progress_todo_count", "submitted_todo_count", "accepted_todo_count", "overdue_todo_count", "todo_submission_rate"] }
+        ],
+        "popups": {
+          "view": { "name": "查看任务完成度", "description": "查看项目任务和待办完成度汇总。" },
+          "addNew": { "name": "新增任务完成度", "description": "视图集合不可新增，仅作为默认弹窗占位。" },
+          "edit": { "name": "编辑任务完成度", "description": "视图集合不可编辑，仅作为默认弹窗占位。" }
+        }
+      }
+    }
+  },
+  "tabs": [
+    {
+      "key": "main",
+      "title": "主任务台",
+      "blocks": [
+        {
+          "key": "taskCompletionBoard",
+          "type": "table",
+          "title": "任务完成度看板",
+          "collection": "epcTaskCompletion",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "project_code", "operator": "$includes", "value": "" },
+              { "path": "project_name", "operator": "$includes", "value": "" },
+              { "path": "progress_stage", "operator": "$includes", "value": "" }
+            ]
+          },
+          "fields": ["project_code", "progress_stage", "task_count", "pending_task_count", "in_progress_task_count", "review_task_count", "completed_task_count", "overdue_task_count", "task_completion_rate", "todo_count", "pending_todo_count", "submitted_todo_count", "overdue_todo_count", "todo_submission_rate"],
+          "actions": ["filter", "refresh"],
+          "recordActions": ["view"]
+        },
+        {
+          "key": "mainTasksTable",
+          "type": "table",
+          "title": "主任务明细",
+          "collection": "epcTasks",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "title", "operator": "$includes", "value": "" },
+              { "path": "taskType", "operator": "$eq", "value": "" },
+              { "path": "status", "operator": "$eq", "value": "" },
+              { "path": "priority", "operator": "$eq", "value": "" }
+            ]
+          },
+          "fields": ["title", "taskType", "status", "priority", "dueDate", "completedAt"],
+          "actions": ["filter", "addNew"],
+          "recordActions": ["view", "edit"]
+        }
+      ],
+      "layout": {
+        "rows": [
+          [{ "key": "taskCompletionBoard", "span": 10 }, { "key": "mainTasksTable", "span": 14 }]
+        ]
+      }
+    }
+  ]
+}

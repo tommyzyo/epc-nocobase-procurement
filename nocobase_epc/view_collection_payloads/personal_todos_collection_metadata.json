@@ -1,0 +1,28 @@
+{
+  "collections": {
+    "epcTodoItems": {
+      "name": "epcTodoItems",
+      "title": "EPC个人待办",
+      "fields": [
+        { "name": "task", "type": "belongsTo", "interface": "recordPicker", "target": "epcTasks", "uiSchema": { "title": "主任务" } },
+        { "name": "assignee", "type": "belongsTo", "interface": "recordPicker", "target": "users", "uiSchema": { "title": "执行人" } },
+        { "name": "title", "type": "string", "interface": "input", "uiSchema": { "title": "待办事项" } },
+        { "name": "instruction", "type": "text", "interface": "textarea", "uiSchema": { "title": "执行说明" } },
+        { "name": "status", "type": "string", "interface": "select", "uiSchema": { "title": "状态" } },
+        { "name": "dueDate", "type": "dateOnly", "interface": "date", "uiSchema": { "title": "截止日期" } },
+        { "name": "completedAt", "type": "date", "interface": "datetime", "uiSchema": { "title": "完成时间" } },
+        { "name": "externalSourceType", "type": "string", "interface": "select", "uiSchema": { "title": "外部信息类型" } },
+        { "name": "externalOrganization", "type": "string", "interface": "input", "uiSchema": { "title": "外部单位" } },
+        { "name": "externalContact", "type": "string", "interface": "input", "uiSchema": { "title": "外部联系人" } },
+        { "name": "externalPhone", "type": "string", "interface": "input", "uiSchema": { "title": "联系电话" } },
+        { "name": "externalSummary", "type": "text", "interface": "textarea", "uiSchema": { "title": "反馈摘要" } },
+        { "name": "externalQuotedAmount", "type": "double", "interface": "number", "uiSchema": { "title": "报价金额" } },
+        { "name": "externalDeliveryNote", "type": "string", "interface": "input", "uiSchema": { "title": "交期说明" } },
+        { "name": "nextFollowUpAt", "type": "dateOnly", "interface": "date", "uiSchema": { "title": "下次跟进日期" } },
+        { "name": "externalInputs", "type": "jsonb", "interface": "json", "uiSchema": { "title": "外部信息录入" } },
+        { "name": "createdBy", "type": "belongsTo", "interface": "createdBy", "target": "users", "uiSchema": { "title": "创建人" } },
+        { "name": "updatedBy", "type": "belongsTo", "interface": "updatedBy", "target": "users", "uiSchema": { "title": "更新人" } }
+      ]
+    }
+  }
+}

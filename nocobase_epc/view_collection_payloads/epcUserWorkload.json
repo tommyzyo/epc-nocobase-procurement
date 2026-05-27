@@ -1,0 +1,20 @@
+{
+  "name": "epcUserWorkload",
+  "title": "EPC人员任务负载",
+  "template": "view",
+  "viewName": "epc_v_user_workload",
+  "filterTargetKey": "user_id",
+  "fields": [
+    { "name": "user_id", "title": "用户ID", "interface": "integer" },
+    { "name": "username", "title": "用户名", "interface": "input" },
+    { "name": "nickname", "title": "姓名/角色", "interface": "input" },
+    { "name": "todo_count", "title": "待办总数", "interface": "integer" },
+    { "name": "pending_todo_count", "title": "待处理待办", "interface": "integer" },
+    { "name": "in_progress_todo_count", "title": "进行中待办", "interface": "integer" },
+    { "name": "submitted_todo_count", "title": "已提交待办", "interface": "integer" },
+    { "name": "task_count", "title": "主任务数", "interface": "integer" },
+    { "name": "pending_task_count", "title": "待处理任务", "interface": "integer" },
+    { "name": "in_progress_task_count", "title": "进行中任务", "interface": "integer" },
+    { "name": "review_task_count", "title": "待审核任务", "interface": "integer" }
+  ]
+}

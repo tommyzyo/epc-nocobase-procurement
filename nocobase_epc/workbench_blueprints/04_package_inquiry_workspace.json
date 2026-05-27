@@ -1,0 +1,228 @@
+{
+  "version": "1",
+  "mode": "create",
+  "navigation": {
+    "group": { "routeId": "366624626835456" },
+    "item": { "title": "拆包与询价", "icon": "PartitionOutlined" }
+  },
+  "page": {
+    "title": "拆包与询价",
+    "documentTitle": "EPC 拆包与询价",
+    "enableTabs": false
+  },
+  "defaults": {
+    "collections": {
+      "epcSupplyPackages": {
+        "fieldGroups": [
+          { "key": "basic", "title": "供货包基础信息", "fields": ["project", "packageCode", "packageName", "discipline", "priority", "status"] },
+          { "key": "quote", "title": "报价与范围", "fields": ["owner", "quoteDueDate", "bomItemCount", "estimatedAmount", "scopeSummary"] },
+          { "key": "audit", "title": "记录信息", "fields": ["createdBy", "updatedBy"] }
+        ],
+        "popups": {
+          "view": { "name": "查看供货包", "description": "查看一个 EPC 供货包记录。" },
+          "addNew": { "name": "新增供货包", "description": "新增一个 EPC 供货包记录。" },
+          "edit": { "name": "编辑供货包", "description": "编辑一个 EPC 供货包记录。" }
+        }
+      },
+      "epcInquiries": {
+        "popups": {
+          "view": { "name": "查看询价", "description": "查看一个询价记录。" },
+          "addNew": { "name": "新增询价", "description": "新增一个询价记录。" },
+          "edit": { "name": "编辑询价", "description": "编辑一个询价记录。" },
+          "associations": {
+            "supplyPackage": {
+              "view": { "name": "查看关联供货包", "description": "查看询价记录关联的供货包。" },
+              "addNew": { "name": "新增关联供货包", "description": "新增询价记录可关联的供货包。" },
+              "edit": { "name": "编辑关联供货包", "description": "编辑询价记录关联的供货包。" }
+            },
+            "supplier": {
+              "view": { "name": "查看关联供应商", "description": "查看询价记录关联的供应商。" },
+              "addNew": { "name": "新增关联供应商", "description": "新增询价记录可关联的供应商。" },
+              "edit": { "name": "编辑关联供应商", "description": "编辑询价记录关联的供应商。" }
+            }
+          }
+        }
+      },
+      "epcQuotes": {
+        "fieldGroups": [
+          { "key": "basic", "title": "报价基础信息", "fields": ["inquiry", "quoteNo", "amount", "currency", "deliveryDays", "validUntil"] },
+          { "key": "review", "title": "评审与条款", "fields": ["recommended", "status", "terms", "notes"] },
+          { "key": "audit", "title": "记录信息", "fields": ["createdBy", "updatedBy"] }
+        ],
+        "popups": {
+          "view": { "name": "查看供应商报价", "description": "查看一条供应商报价记录。" },
+          "addNew": { "name": "新增供应商报价", "description": "新增一条供应商报价记录。" },
+          "edit": { "name": "编辑供应商报价", "description": "编辑一条供应商报价记录。" },
+          "associations": {
+            "inquiry": {
+              "view": { "name": "查看关联询价", "description": "查看报价记录关联的询价。" },
+              "addNew": { "name": "新增关联询价", "description": "新增报价记录可关联的询价。" },
+              "edit": { "name": "编辑关联询价", "description": "编辑报价记录关联的询价。" }
+            }
+          }
+        }
+      },
+      "epcSuppliers": {
+        "popups": {
+          "view": { "name": "查看供应商", "description": "查看一个供应商记录。" },
+          "addNew": { "name": "新增供应商", "description": "新增一个供应商记录。" },
+          "edit": { "name": "编辑供应商", "description": "编辑一个供应商记录。" }
+        }
+      }
+    }
+  },
+  "tabs": [
+    {
+      "key": "main",
+      "title": "拆包与询价",
+      "blocks": [
+        {
+          "key": "packageInquiryPackagesTable",
+          "type": "table",
+          "title": "供货包",
+          "collection": "epcSupplyPackages",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "packageCode", "operator": "$includes", "value": "" },
+              { "path": "packageName", "operator": "$includes", "value": "" },
+              { "path": "status", "operator": "$eq", "value": "" },
+              { "path": "priority", "operator": "$eq", "value": "" }
+            ]
+          },
+          "fields": [
+            "packageCode",
+            "packageName",
+            "discipline",
+            "priority",
+            "status",
+            "quoteDueDate",
+            "bomItemCount",
+            "estimatedAmount",
+            "scopeSummary"
+          ],
+          "actions": ["filter", "addNew"],
+          "recordActions": ["view", "edit"]
+        },
+        {
+          "key": "packageInquiryInquiriesTable",
+          "type": "table",
+          "title": "询价记录",
+          "collection": "epcInquiries",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "inquiryNo", "operator": "$includes", "value": "" },
+              { "path": "status", "operator": "$eq", "value": "" },
+              { "path": "supplierFeedback", "operator": "$includes", "value": "" }
+            ]
+          },
+          "fields": [
+            {
+              "field": "supplyPackage",
+              "titleField": "packageName",
+              "popup": {
+                "title": "供货包详情",
+                "blocks": [
+                  {
+                    "key": "inquirySupplyPackageDetails",
+                    "type": "details",
+                    "resource": { "binding": "currentRecord", "collectionName": "epcSupplyPackages" },
+                    "fields": ["packageCode", "packageName", "discipline", "priority", "status", "quoteDueDate", "bomItemCount", "scopeSummary"]
+                  }
+                ]
+              }
+            },
+            {
+              "field": "supplier",
+              "titleField": "name",
+              "popup": {
+                "title": "供应商详情",
+                "blocks": [
+                  {
+                    "key": "inquirySupplierDetails",
+                    "type": "details",
+                    "resource": { "binding": "currentRecord", "collectionName": "epcSuppliers" },
+                    "fields": ["name", "category", "contactName", "phone", "email", "region", "rating", "notes"]
+                  }
+                ]
+              }
+            },
+            "inquiryNo",
+            "status",
+            "sentDate",
+            "quoteDueDate",
+            "supplierFeedback"
+          ],
+          "actions": ["filter", "addNew"],
+          "recordActions": ["view", "edit"]
+        },
+        {
+          "key": "packageInquiryQuotesTable",
+          "type": "table",
+          "title": "供应商报价",
+          "collection": "epcQuotes",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "quoteNo", "operator": "$includes", "value": "" },
+              { "path": "status", "operator": "$eq", "value": "" },
+              { "path": "currency", "operator": "$includes", "value": "" }
+            ]
+          },
+          "fields": [
+            {
+              "field": "inquiry",
+              "titleField": "inquiryNo",
+              "popup": {
+                "title": "询价详情",
+                "blocks": [
+                  {
+                    "key": "quoteInquiryDetails",
+                    "type": "details",
+                    "resource": { "binding": "currentRecord", "collectionName": "epcInquiries" },
+                    "fields": ["inquiryNo", "status", "sentDate", "quoteDueDate", "supplierFeedback"]
+                  }
+                ]
+              }
+            },
+            "quoteNo",
+            "amount",
+            "currency",
+            "deliveryDays",
+            "validUntil",
+            "recommended",
+            "status",
+            "terms"
+          ],
+          "actions": ["filter", "addNew"],
+          "recordActions": ["view", "edit"]
+        },
+        {
+          "key": "packageInquirySuppliersTable",
+          "type": "table",
+          "title": "供应商库",
+          "collection": "epcSuppliers",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "name", "operator": "$includes", "value": "" },
+              { "path": "email", "operator": "$includes", "value": "" },
+              { "path": "phone", "operator": "$includes", "value": "" },
+              { "path": "category", "operator": "$includes", "value": "" }
+            ]
+          },
+          "fields": ["name", "category", "contactName", "phone", "email", "region", "rating"],
+          "actions": ["filter", "addNew"],
+          "recordActions": ["view", "edit"]
+        }
+      ],
+      "layout": {
+        "rows": [
+          [{ "key": "packageInquiryPackagesTable", "span": 12 }, { "key": "packageInquiryInquiriesTable", "span": 12 }],
+          [{ "key": "packageInquiryQuotesTable", "span": 14 }, { "key": "packageInquirySuppliersTable", "span": 10 }]
+        ]
+      }
+    }
+  ]
+}

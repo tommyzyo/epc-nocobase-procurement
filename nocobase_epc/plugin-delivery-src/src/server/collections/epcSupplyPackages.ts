@@ -1,0 +1,40 @@
+import { defineCollection } from '@nocobase/database';
+
+export default defineCollection({
+  name: 'epcSupplyPackages',
+  title: 'EPC 供货包',
+  titleField: 'packageName',
+  createdBy: true,
+  updatedBy: true,
+  logging: true,
+  shared: true,
+  fields: [
+    { type: 'belongsTo', name: 'project', target: 'epcProjects', foreignKey: 'projectId', interface: 'recordPicker', uiSchema: { title: '项目', 'x-component': 'RecordPicker', required: true } },
+    { type: 'string', name: 'packageCode', unique: true, interface: 'input', uiSchema: { title: '供货包编号', 'x-component': 'Input', required: true } },
+    { type: 'string', name: 'packageName', interface: 'input', uiSchema: { title: '供货包名称', 'x-component': 'Input', required: true } },
+    { type: 'string', name: 'discipline', interface: 'input', uiSchema: { title: '专业', 'x-component': 'Input' } },
+    { type: 'string', name: 'priority', defaultValue: '普通', interface: 'select', uiSchema: { title: '优先级', 'x-component': 'Select', enum: [
+      { label: '紧急', value: '紧急' },
+      { label: '高', value: '高' },
+      { label: '普通', value: '普通' },
+      { label: '低', value: '低' },
+    ] } },
+    { type: 'string', name: 'status', defaultValue: '待拆包确认', interface: 'select', uiSchema: { title: '状态', 'x-component': 'Select', enum: [
+      { label: '待拆包确认', value: '待拆包确认' },
+      { label: '待询价', value: '待询价' },
+      { label: '询价中', value: '询价中' },
+      { label: '待报价汇总', value: '待报价汇总' },
+      { label: '已提交总包', value: '已提交总包' },
+      { label: '总包反馈中', value: '总包反馈中' },
+      { label: '进入交付', value: '进入交付' },
+      { label: '关闭', value: '关闭' },
+    ] } },
+    { type: 'belongsTo', name: 'owner', target: 'users', foreignKey: 'ownerId', interface: 'recordPicker', uiSchema: { title: '负责人', 'x-component': 'RecordPicker' } },
+    { type: 'dateOnly', name: 'quoteDueDate', interface: 'date', uiSchema: { title: '报价截止日', 'x-component': 'DatePicker' } },
+    { type: 'integer', name: 'bomItemCount', defaultValue: 0, interface: 'integer', uiSchema: { title: 'BOM 项数', 'x-component': 'InputNumber' } },
+    { type: 'decimal', name: 'estimatedAmount', precision: 18, scale: 2, interface: 'number', uiSchema: { title: '预估金额', 'x-component': 'InputNumber' } },
+    { type: 'text', name: 'scopeSummary', interface: 'textarea', uiSchema: { title: '供货范围摘要', 'x-component': 'Input.TextArea' } },
+    { type: 'hasMany', name: 'tasks', target: 'epcTasks', foreignKey: 'packageId' },
+    { type: 'hasMany', name: 'inquiries', target: 'epcInquiries', foreignKey: 'packageId' },
+  ],
+});

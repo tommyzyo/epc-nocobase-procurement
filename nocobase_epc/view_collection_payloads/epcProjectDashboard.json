@@ -1,0 +1,22 @@
+{
+  "name": "epcProjectDashboard",
+  "title": "EPC项目驾驶舱汇总",
+  "template": "view",
+  "viewName": "epc_v_project_dashboard",
+  "filterTargetKey": "project_id",
+  "fields": [
+    { "name": "project_id", "title": "项目ID", "interface": "integer" },
+    { "name": "project_code", "title": "项目编号", "interface": "input" },
+    { "name": "project_name", "title": "项目名称", "interface": "input" },
+    { "name": "package_count", "title": "供货包数", "interface": "integer" },
+    { "name": "bom_item_count", "title": "BOM项数", "interface": "integer" },
+    { "name": "inquiry_count", "title": "询价数", "interface": "integer" },
+    { "name": "pending_inquiry_count", "title": "待发送询价", "interface": "integer" },
+    { "name": "sent_inquiry_count", "title": "已发送询价", "interface": "integer" },
+    { "name": "quote_count", "title": "报价数", "interface": "integer" },
+    { "name": "task_count", "title": "主任务数", "interface": "integer" },
+    { "name": "pending_task_count", "title": "待处理任务", "interface": "integer" },
+    { "name": "todo_count", "title": "待办数", "interface": "integer" },
+    { "name": "pending_todo_count", "title": "待处理待办", "interface": "integer" }
+  ]
+}

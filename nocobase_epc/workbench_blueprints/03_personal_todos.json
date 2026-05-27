@@ -1,0 +1,56 @@
+{
+  "version": "1",
+  "mode": "create",
+  "navigation": {
+    "group": { "routeId": "366624626835456" },
+    "item": { "title": "个人待办", "icon": "CheckSquareOutlined" }
+  },
+  "page": {
+    "title": "个人待办",
+    "documentTitle": "EPC 个人待办",
+    "enableTabs": false
+  },
+  "defaults": {
+    "collections": {
+      "epcTodoItems": {
+        "fieldGroups": [
+          { "key": "task_base", "title": "任务基础", "fields": ["task", "title", "instruction", "assignee", "dueDate"] },
+          { "key": "execution_status", "title": "执行状态", "fields": ["status", "completedAt", "nextFollowUpAt"] },
+          { "key": "external_feedback", "title": "外部信息录入", "fields": ["externalSourceType", "externalOrganization", "externalContact", "externalPhone", "externalSummary"] },
+          { "key": "quote_delivery", "title": "报价与交期", "fields": ["externalQuotedAmount", "externalDeliveryNote", "externalInputs"] },
+          { "key": "system_record", "title": "系统记录", "fields": ["createdBy", "updatedBy"] }
+        ],
+        "popups": {
+          "view": { "name": "查看待办", "description": "查看一个 EPC 个人待办记录。" },
+          "addNew": { "name": "新增待办", "description": "新增一个 EPC 个人待办记录。" },
+          "edit": { "name": "编辑待办", "description": "编辑一个 EPC 个人待办记录。" }
+        }
+      }
+    }
+  },
+  "tabs": [
+    {
+      "key": "main",
+      "title": "个人待办",
+      "blocks": [
+        {
+          "key": "personalTodoInputTable",
+          "type": "table",
+          "collection": "epcTodoItems",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "title", "operator": "$includes", "value": "" },
+              { "path": "status", "operator": "$eq", "value": "" },
+              { "path": "instruction", "operator": "$includes", "value": "" },
+              { "path": "externalOrganization", "operator": "$includes", "value": "" }
+            ]
+          },
+          "fields": ["title", "instruction", "status", "dueDate", "nextFollowUpAt", "externalSourceType", "externalOrganization", "externalContact", "externalSummary", "externalQuotedAmount", "externalDeliveryNote", "completedAt"],
+          "actions": ["filter", "addNew"],
+          "recordActions": ["view", "edit"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.crt
+*.token
+
+# local runtime
+node_modules/
+storage/
+logs/
+*.log
+.DS_Store
+
+# databases and backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
+*.bak
+*.sql.gz
+
+# generated/runtime source mirrors
+nocobase_epc/nocobase_source/
+
+# customer/private artifacts and generated deliverables
+outputs/
+tmp/
+cad源文件dxf2010/
+epc_delivery_platform/
+*.pdf
+*.xlsx
+*.xls
+*.docx
+*.pptx
+
+# local screenshots and transient media
+*.png
+*.jpg
+*.jpeg
+*.webp

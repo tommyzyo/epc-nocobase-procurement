@@ -1,0 +1,55 @@
+{
+  "version": "1",
+  "mode": "create",
+  "navigation": {
+    "group": { "routeId": "366624626835456" },
+    "item": { "title": "BOM 明细", "icon": "TableOutlined" }
+  },
+  "page": {
+    "title": "BOM 明细",
+    "documentTitle": "EPC BOM 明细",
+    "enableTabs": false
+  },
+  "defaults": {
+    "collections": {
+      "epcBomItems": {
+        "fieldGroups": [
+          { "key": "basic", "title": "基础信息", "fields": ["project", "sourceRowId", "itemCode", "itemName", "specification", "quantity", "unit"] },
+          { "key": "classification", "title": "分类与状态", "fields": ["discipline", "systemName", "drawingNo", "supplyAvailability", "status"] },
+          { "key": "notes", "title": "导入与备注", "fields": ["rawData", "notes"] }
+        ],
+        "popups": {
+          "view": { "name": "查看 BOM 明细", "description": "查看一个 EPC BOM 明细记录。" },
+          "addNew": { "name": "新增 BOM 明细", "description": "新增一个 EPC BOM 明细记录。" },
+          "edit": { "name": "编辑 BOM 明细", "description": "编辑一个 EPC BOM 明细记录。" }
+        }
+      }
+    }
+  },
+  "tabs": [
+    {
+      "key": "main",
+      "title": "BOM 明细",
+      "blocks": [
+        {
+          "key": "bomItemsTable",
+          "type": "table",
+          "collection": "epcBomItems",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "itemName", "operator": "$includes", "value": "" },
+              { "path": "sourceRowId", "operator": "$includes", "value": "" },
+              { "path": "discipline", "operator": "$includes", "value": "" },
+              { "path": "supplyAvailability", "operator": "$eq", "value": "" },
+              { "path": "status", "operator": "$eq", "value": "" }
+            ]
+          },
+          "fields": ["sourceRowId", "itemCode", "itemName", "specification", "quantity", "unit", "discipline", "systemName", "supplyAvailability", "status", "notes"],
+          "actions": ["filter", "addNew"],
+          "recordActions": ["view", "edit"]
+        }
+      ]
+    }
+  ]
+}

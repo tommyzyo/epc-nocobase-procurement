@@ -1,0 +1,87 @@
+{
+  "version": "1",
+  "mode": "create",
+  "navigation": {
+    "group": { "title": "EPC 采购协作", "icon": "AppstoreOutlined" },
+    "item": { "title": "项目总览", "icon": "DashboardOutlined" }
+  },
+  "page": {
+    "title": "项目总览",
+    "documentTitle": "EPC 项目总览",
+    "enableTabs": false
+  },
+  "defaults": {
+    "collections": {
+      "epcProjects": {
+        "fieldGroups": [
+          { "key": "basic", "title": "项目基础信息", "fields": ["code", "name", "contractor", "owner", "country", "phase", "status"] },
+          { "key": "responsibility", "title": "责任人与报价节点", "fields": ["technicalOwner", "commercialOwner", "expectedQuoteDate", "description"] }
+        ],
+        "popups": {
+          "view": { "name": "查看项目", "description": "查看一个 EPC 项目记录。" },
+          "addNew": { "name": "新增项目", "description": "新增一个 EPC 项目记录。" },
+          "edit": { "name": "编辑项目", "description": "编辑一个 EPC 项目记录。" }
+        }
+      },
+      "epcSupplyPackages": {
+        "fieldGroups": [
+          { "key": "basic", "title": "供货包基础信息", "fields": ["project", "packageCode", "packageName", "discipline", "priority", "status"] },
+          { "key": "quote", "title": "报价与范围", "fields": ["owner", "quoteDueDate", "bomItemCount", "estimatedAmount", "scopeSummary"] }
+        ],
+        "popups": {
+          "view": { "name": "查看供货包", "description": "查看一个 EPC 供货包记录。" },
+          "addNew": { "name": "新增供货包", "description": "新增一个 EPC 供货包记录。" },
+          "edit": { "name": "编辑供货包", "description": "编辑一个 EPC 供货包记录。" }
+        }
+      }
+    }
+  },
+  "tabs": [
+    {
+      "key": "main",
+      "title": "项目总览",
+      "blocks": [
+        {
+          "key": "projectsTable",
+          "type": "table",
+          "title": "项目清单",
+          "collection": "epcProjects",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "code", "operator": "$includes", "value": "" },
+              { "path": "name", "operator": "$includes", "value": "" },
+              { "path": "status", "operator": "$eq", "value": "" }
+            ]
+          },
+          "fields": ["code", "name", "contractor", "owner", "country", "phase", "status", "expectedQuoteDate"],
+          "actions": ["filter", "addNew"],
+          "recordActions": ["view", "edit"]
+        },
+        {
+          "key": "packagesTable",
+          "type": "table",
+          "title": "供货包进度",
+          "collection": "epcSupplyPackages",
+          "defaultFilter": {
+            "logic": "$and",
+            "items": [
+              { "path": "packageCode", "operator": "$includes", "value": "" },
+              { "path": "packageName", "operator": "$includes", "value": "" },
+              { "path": "status", "operator": "$eq", "value": "" },
+              { "path": "priority", "operator": "$eq", "value": "" }
+            ]
+          },
+          "fields": ["packageCode", "packageName", "discipline", "priority", "status", "quoteDueDate", "bomItemCount", "estimatedAmount"],
+          "actions": ["filter", "addNew"],
+          "recordActions": ["view", "edit"]
+        }
+      ],
+      "layout": {
+        "rows": [
+          [{ "key": "projectsTable", "span": 12 }, { "key": "packagesTable", "span": 12 }]
+        ]
+      }
+    }
+  ]
+}

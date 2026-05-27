@@ -1,0 +1,48 @@
+{
+  "collections": {
+    "epcTaskCompletion": {
+      "name": "epcTaskCompletion",
+      "title": "EPC任务完成度看板",
+      "template": "view",
+      "view": true,
+      "fields": [
+        { "name": "project_id", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "项目ID" } },
+        { "name": "project_code", "type": "string", "interface": "input", "uiSchema": { "title": "项目编号" } },
+        { "name": "project_name", "type": "string", "interface": "input", "uiSchema": { "title": "项目名称" } },
+        { "name": "task_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "主任务数" } },
+        { "name": "pending_task_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待处理任务" } },
+        { "name": "in_progress_task_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "进行中任务" } },
+        { "name": "review_task_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待审核任务" } },
+        { "name": "completed_task_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "已完成任务" } },
+        { "name": "overdue_task_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "逾期任务" } },
+        { "name": "todo_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待办数" } },
+        { "name": "pending_todo_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "待处理待办" } },
+        { "name": "in_progress_todo_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "进行中待办" } },
+        { "name": "submitted_todo_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "已提交待办" } },
+        { "name": "accepted_todo_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "已验收待办" } },
+        { "name": "overdue_todo_count", "type": "bigInt", "interface": "integer", "uiSchema": { "title": "逾期待办" } },
+        { "name": "task_completion_rate", "type": "decimal", "interface": "number", "uiSchema": { "title": "主任务完成率" } },
+        { "name": "todo_submission_rate", "type": "decimal", "interface": "number", "uiSchema": { "title": "待办提交率" } },
+        { "name": "progress_stage", "type": "string", "interface": "input", "uiSchema": { "title": "进度阶段" } }
+      ]
+    },
+    "epcTasks": {
+      "name": "epcTasks",
+      "title": "EPC主任务",
+      "fields": [
+        { "name": "project", "type": "belongsTo", "interface": "recordPicker", "target": "epcProjects", "uiSchema": { "title": "项目" } },
+        { "name": "supplyPackage", "type": "belongsTo", "interface": "recordPicker", "target": "epcSupplyPackages", "uiSchema": { "title": "供货包" } },
+        { "name": "taskType", "type": "string", "interface": "select", "uiSchema": { "title": "任务类型" } },
+        { "name": "title", "type": "string", "interface": "input", "uiSchema": { "title": "任务标题" } },
+        { "name": "description", "type": "text", "interface": "textarea", "uiSchema": { "title": "任务说明" } },
+        { "name": "status", "type": "string", "interface": "select", "uiSchema": { "title": "状态" } },
+        { "name": "priority", "type": "string", "interface": "select", "uiSchema": { "title": "优先级" } },
+        { "name": "assignee", "type": "belongsTo", "interface": "recordPicker", "target": "users", "uiSchema": { "title": "负责人" } },
+        { "name": "dueDate", "type": "dateOnly", "interface": "date", "uiSchema": { "title": "截止日期" } },
+        { "name": "completedAt", "type": "date", "interface": "datetime", "uiSchema": { "title": "完成时间" } },
+        { "name": "createdBy", "type": "belongsTo", "interface": "createdBy", "target": "users", "uiSchema": { "title": "创建人" } },
+        { "name": "updatedBy", "type": "belongsTo", "interface": "updatedBy", "target": "users", "uiSchema": { "title": "更新人" } }
+      ]
+    }
+  }
+}
